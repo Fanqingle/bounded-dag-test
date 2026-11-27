@@ -224,6 +224,7 @@ async def run(
             event_log.append(
                 "step_queued", run_id, step_id=step_id, payload={}
             )
+            return
 
     async def worker() -> None:
         while True:
