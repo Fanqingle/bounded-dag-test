@@ -39,3 +39,11 @@
 ## 无法导出工具调用的工具
 
 - 本题未使用此类工具；Claude Code 本机无历史会话。
+
+## 用量热力图
+
+- 数据源：WorkBuddy 本地 `sessions` 表，只读打开 `~/.workbuddy/workbuddy.db`。
+- 生成脚本：`ai-logs/usage-heatmap/generate_heatmap.py`，仅使用 PIL，不依赖 matplotlib。
+- 输出图片：`ai-logs/usage-heatmap/usage-heatmap.png`，830×386 像素，39,648 字节。
+- 覆盖日期范围：2026-06-06 至 2026-11-27，共 106 个有数据的日期，超过题目要求的 3 个月。
+- 每日口径：`sessions.created_at` 按本地日期聚合的会话数；按周排列，格内数字为日期。
