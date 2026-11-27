@@ -12,7 +12,7 @@
 ## 文件与导出方式
 
 - `workbuddy/session-bb4cc128-fad0-49b9-b8a8-309f06f0db09.jsonl`：WorkBuddy 会话的原生 trace，直接复制，未重新序列化。
-- 首次归档时：547 行，3,072,278 字节，sha256 `516078d376ac0476f2f95a298ffc1a88b6400e60f6a0178ecafbd5626b311212`。
+- 最终快照：593 行，3,251,294 字节，sha256 `53ef227b27c5718e9c4836fe3cffb63bf49cf885e3a7ebcb5f4b6a7496fd1c89`。
 - 记录类型包括 `session-meta`、`message`、`function_call`、`function_call_result`、`reasoning`、`file-history-snapshot`、`ai-title`、`acp-terminal-state`、`context-usage`。
 - 严格密钥模式（`sk-` 后接长字面量、`Bearer ` 后接长字面量、`api_key`/`password`/`token` 的 JSON 赋值）扫描结果为 0 命中，因此未做任何字节替换；说明文字中出现这些词不属于密钥字面量。
 - 文件未经格式化、截断、摘要或摘录；唯一允许的例外是真实密钥值替换为 `[REDACTED]`，本次未触发。
