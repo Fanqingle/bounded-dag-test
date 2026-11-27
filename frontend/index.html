@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DAG Run Console</title>
+  </head>
+  <body>
+    <div id="app">
+      <section id="left">
+        <h2>Plan</h2>
+        <textarea id="plan" rows="18"></textarea>
+        <div class="row">
+          <button id="load-example">load example</button>
+          <label>N <input id="n" type="number" min="1" value="2" /></label>
+        </div>
+        <h3>Tools</h3>
+        <div id="tools"></div>
+        <div class="row">
+          <button id="run">run</button>
+          <button id="cancel">cancel</button>
+        </div>
+        <pre id="errors"></pre>
+      </section>
+      <section id="right">
+        <h2>Concurrency</h2>
+        <canvas id="concurrency" width="640" height="160"></canvas>
+        <h2>Timeline</h2>
+        <div id="timeline"></div>
+      </section>
+    </div>
+    <details id="event-details">
+      <summary>events</summary>
+      <table>
+        <thead>
+          <tr><th>seq</th><th>type</th><th>step_id</th><th>attempt</th></tr>
+        </thead>
+        <tbody id="events"></tbody>
+      </table>
+    </details>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
