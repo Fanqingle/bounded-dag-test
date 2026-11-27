@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import src.scheduler as scheduler_module  # noqa: E402
-from src.events import Clock  # noqa: E402
+from src.events import Clock, EventLog  # noqa: E402
 from src.models import Plan, StepSpec, ToolConfig  # noqa: E402
 from src.tools import SimulatedTools  # noqa: E402
 
@@ -30,11 +30,26 @@ class TrackingTools(SimulatedTools):
         self.instances.append(self)
 
 
+class TrackingEventLog(EventLog):
+    """Test-side log that records the instance created by run()."""
+
+    instances: list[EventLog] = []
+
+    def __init__(self, clock: Clock) -> None:
+        super().__init__(clock)
+        self.instances.append(self)
+
+
 scheduler_module.SimulatedTools = TrackingTools  # type: ignore[assignment]
+scheduler_module.EventLog = TrackingEventLog  # type: ignore[assignment]
 
 
 def last_tools() -> SimulatedTools:
     return TrackingTools.instances[-1]
+
+
+def last_log() -> EventLog:
+    return TrackingEventLog.instances[-1]
 
 
 class FakeClock(Clock):
@@ -81,6 +96,13 @@ class GatedClock(FakeClock):
             gate.set()
 
 
+class BarrierClock(GatedClock):
+    """Gate the first ``count`` sleeps so ``count`` tasks can be observed."""
+
+    def __init__(self, count: int, start_ms: float = 1000.0) -> None:
+        super().__init__(gate_at=set(range(1, count + 1)), start_ms=start_ms)
+
+
 class ScriptedRandom(random.Random):
     """Random source with scripted outcomes; no reliance on a fixed seed."""
 
@@ -95,6 +117,19 @@ class ScriptedRandom(random.Random):
         if self.int_values:
             return self.int_values.pop(0)
         return a
+
+
+class DeterministicRng(random.Random):
+    """Midpoint randint plus scripted failure draws; no fixed-seed luck."""
+
+    def __init__(self, random_values: list[float] | None = None) -> None:
+        self.random_values = list(random_values or [])
+
+    def random(self) -> float:
+        return self.random_values.pop(0) if self.random_values else 1.0
+
+    def randint(self, a: int, b: int) -> int:
+        return (a + b) // 2
 
 
 @pytest.fixture
