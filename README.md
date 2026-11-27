@@ -16,14 +16,19 @@
 
 ## 快速开始
 
-以下命令为实现完成后的目标命令，当前尚未实现，仓库内没有可执行入口：
+前置条件：Python 3.11+、Node.js 20+ 与 npm。
+
+一条命令启动服务：
 
 ```bash
 python run.py
-pytest -q
 ```
 
-其中 `python run.py` 是启动目标命令，`pytest -q` 是测试目标命令。
+该命令会在前端依赖缺失时自动执行 `npm install --no-audit --no-fund`，随后构建前端，并同时提供 API 与静态页面。测试命令：
+
+```bash
+pytest -q
+```
 
 ## 关键决策
 
